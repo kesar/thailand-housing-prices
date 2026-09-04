@@ -1,0 +1,18 @@
+use_class,far_current,osr_current_pct,projects,districts,numbered_zones,far_raised_in_draft,far_lowered_in_draft,far_unchanged_in_draft,no_draft_zone,far_draft_max
+Low-density residential,2.5,12.5,29,13,18,11,0,15,3,3
+High-density residential,7,4.5,22,11,14,5,0,14,3,8
+Medium-density residential,4.5,6.5,19,13,15,7,0,10,2,8
+Medium-density residential,4,7.5,18,9,10,9,0,6,3,7
+Low-density residential,3,10,18,11,8,14,0,4,0,5
+High-density residential,8,4,11,6,5,0,0,10,1,8
+High-density residential,6,5,11,6,8,1,0,9,1,6.5
+Conserved rural and agricultural,1,40,11,6,7,9,0,0,2,3.5
+Commercial,7,4.5,10,8,10,0,0,8,2,7
+Medium-density residential,5,6,10,8,8,4,0,4,2,6
+Low-density residential,1.5,20,9,7,5,4,0,3,2,3
+Rural and agricultural,1,40,9,4,7,6,0,1,2,1.5
+Commercial,10,3,5,4,4,0,0,5,0,10
+Commercial,8,4,2,2,2,0,0,2,0,8
+Industrial,1.5,20,1,1,1,0,0,1,0,1.5
+Low-density residential,1,40,1,1,1,1,0,0,0,1.5
+Conserved rural and agricultural,0.5,100,1,1,1,0,0,0,1,
