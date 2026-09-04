@@ -1,8 +1,8 @@
 {
   "title": "Bangkok Off-Plan Housing Pipeline",
   "id": "KAGGLE_USERNAME/bangkok-off-plan-housing-pipeline",
-  "subtitle": "Every active off-plan project from Thailand's 9 largest listed developers, aggregated",
-  "description": "Aggregate cuts of every off-plan and under-construction residential project from Thailand's nine largest listed developers (Sansiri, AP Thai, Supalai, Origin, Noble, Pruksa, AssetWise, SC Asset, Land & Houses) in the Bangkok Metropolitan Region. Sources are re-checked roughly every 2 days.\n\nThailand has no MLS and no public transaction registry, so there is no official record of what is being built. These are the only open numbers on Bangkok's development pipeline.\n\nSnapshot: 187 active projects across 81 districts, 68,218 published units, of which 117 projects (52,600 units) hand over in 2026-28. Median asking prices run from THB 26,000 to THB 197,000 per square metre depending on the district.\n\nFILES\n\n- districts.csv (81 rows) - projects, published units, condo share, median entry price, median price per sqm, median government-appraised land value.\n- developers.csv (9 rows) - pipeline size, districts covered, published units, median entry price, median construction progress.\n- completion-wave.csv (6 rows) - projects, published units and property mix by stated completion year.\n\nREAD BEFORE USING THE NUMBERS\n\n- These are asking prices, not sale prices. Thailand has no public transaction registry. Every price is what a developer published, and units routinely sell below it.\n- Unit counts are an undercount. Not every developer publishes a total, so each file carries a units_known_for column - use it as the denominator rather than the project count.\n- Small groups have no price stats. Median price columns are empty where a group has fewer than 3 projects, because with one or two a median is just that project's price relabelled. 55 of the 81 districts fall below that line.\n- This is not the whole market. Nine listed developers, off-plan and under-construction, Bangkok Metropolitan Region. No resale, no small developers, no other provinces.\n\nColumn-by-column dictionary, JSON equivalents and the live (non-snapshot) files: https://baanscope.com/data\nMethodology: https://baanscope.com/methodology\n\nLicence CC BY 4.0. Attribution: Data: BaanScope (https://baanscope.com/data), CC BY 4.0",
+  "subtitle": "Bangkok's new-build pipeline from Thailand's 9 listed developers, joined to the city plan, the EIA register and flood data",
+  "description": "Aggregate cuts of the off-plan and under-construction residential pipeline of Thailand's nine largest listed developers (Sansiri, AP Thai, Supalai, Origin, Noble, Pruksa, AssetWise, SC Asset, Land & Houses) in the Bangkok Metropolitan Region, plus joins to four public registers. Sources are re-checked roughly every 2 days.\n\nThailand has no MLS and no public transaction registry, so there is no official record of what is being built. These are the only open numbers on Bangkok's development pipeline.\n\nSnapshot: 367 tracked off-plan projects across 104 districts and 130,308 published units, of which 135 projects and 58,701 units hand over in 2026-28. Median asking prices run from THB 17,600 to THB 214,000 per square metre depending on the district.\n\nTHE PIPELINE\n\n- districts.csv (104 rows) - projects, published units, condo share, median entry price, median price per sqm, median government-appraised land value.\n- developers.csv (9 rows) - pipeline size, districts covered, published units, median entry price, median construction progress.\n- completion-wave.csv (15 rows) - projects, published units and property mix by stated completion year.\n- rail-lines.csv (10 rows) - supply grouped by the BTS/MRT/SRT line serving the nearest station. Line attribution is sourced, never inferred from distance.\n\nTHE PUBLIC-REGISTER JOINS\n\nThese are somebody else's registers. The contribution is the join to a coordinate, because nobody reads them against a list of what is actually being sold.\n\n- city-plan-zoning.csv (17 rows) - floor area ratio and open space ratio in force per land-use class, and what the March 2026 draft plan would change. Source: Bangkok Metropolitan Administration city planning.\n- eia-pipeline.csv (17 rows) - environmental filings approved by the national regulator (ONEP) and still recorded as not started, by district. Supply cleared to build with no sales gallery yet.\n- flood-points.csv (60 rows) - distance to the road locations the city's drainage department monitors for flooding, by district.\n- walkable-amenities.csv (90 rows) - OpenStreetMap amenities within 800 m, by district. OSM data under ODbL.\n\nREAD BEFORE USING THE NUMBERS\n\n- These are asking prices, not sale prices. Thailand has no public transaction registry. Every price is what a developer published, and units routinely sell below it.\n- Unit counts are an undercount. Not every developer publishes a total, so each file carries a units_known_for column - use it as the denominator rather than the project count.\n- Small groups have no statistics. Median columns are empty where a group has fewer than 3 projects, because with one or two a median is just that project's figure relabelled. 50 of the 104 districts fall below that line. The same rule applies to the measured medians in the flood and amenity files.\n- There are no per-project rows, by policy, in any file.\n- The flood file measures proximity to a monitored point, not a flood-risk rating for a building. The zoning file describes the zone, not the plot: setbacks, road-width rules and a project's own environmental conditions apply on top.\n- An approved EIA filing is not a guarantee anything gets built, and the count is a floor rather than a ceiling, because the search is anchored on the developers tracked here.\n- This is not the whole market. Nine listed developers, Bangkok Metropolitan Region. No resale, no small developers, no other provinces.\n\nColumn-by-column dictionary, JSON equivalents and the live (non-snapshot) files: https://baanscope.com/data\nMethodology: https://baanscope.com/methodology\n\nLicence CC BY 4.0. Attribution: Data: BaanScope (https://baanscope.com/data), CC BY 4.0",
   "licenses": [
     {
       "name": "CC-BY-4.0"
@@ -13,12 +13,14 @@
     "housing",
     "real estate",
     "asia",
-    "open data"
+    "open data",
+    "urban planning",
+    "cities"
   ],
   "resources": [
     {
       "path": "districts.csv",
-      "description": "Off-plan pipeline aggregated by Bangkok-metro district (81 rows)"
+      "description": "Off-plan pipeline aggregated by Bangkok-metro district (104 rows)"
     },
     {
       "path": "developers.csv",
@@ -26,7 +28,27 @@
     },
     {
       "path": "completion-wave.csv",
-      "description": "Projects and published units by stated completion year (6 rows)"
+      "description": "Projects and published units by stated completion year (15 rows)"
+    },
+    {
+      "path": "rail-lines.csv",
+      "description": "Supply grouped by the rail line serving the nearest station (10 rows)"
+    },
+    {
+      "path": "city-plan-zoning.csv",
+      "description": "Floor area ratio in force per land-use class, and what the March 2026 draft plan would change (17 rows)"
+    },
+    {
+      "path": "eia-pipeline.csv",
+      "description": "Environmental filings approved and still recorded as not started, by district (17 rows)"
+    },
+    {
+      "path": "flood-points.csv",
+      "description": "Distance to the city's monitored flood points, by district (60 rows)"
+    },
+    {
+      "path": "walkable-amenities.csv",
+      "description": "OpenStreetMap amenities within 800 m, by district (90 rows)"
     }
   ]
 }

@@ -27,7 +27,8 @@ kaggle datasets create -p data/bangkok-offplan --dir-mode zip
 Re-download the CSVs from the live site, then push a new version:
 
 ```sh
-for f in districts developers completion-wave; do
+for f in districts developers completion-wave rail-lines \
+         city-plan-zoning eia-pipeline flood-points walkable-amenities; do
   curl -sSfo "data/bangkok-offplan/$f.csv" "https://baanscope.com/data/$f.csv"
 done
 kaggle datasets version -p data/bangkok-offplan -m "Snapshot YYYY-MM-DD"
